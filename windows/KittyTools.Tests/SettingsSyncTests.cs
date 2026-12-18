@@ -73,7 +73,7 @@ public sealed class SettingsSyncTests
     {
         var ids = SettingsSyncMap.Shared.Select(key => key.Id).ToList();
         Assert.AreEqual(116, ids.Count, "PLAN-v21 §1 A、B 组（含 8 个功能开关；R107 起多了 emojiPackDownloads；PLAN-v26 多了 translateSpeechSpeed、clipboardImageRows、clipboardSnippetExpand、截图的六项；PLAN-v29 多了 translateCopyTwice、feature.snippets、screenshotSavesJPEG、screenshotSavesOneX、提示的三项 island…；PLAN-v31 多了 smoothScrollStrength、smoothScrollSpeed、bluetoothSnoozeLidOnly、bluetoothSnoozeReopen；PLAN-v34 多了 islandNowPlaying、islandMediaColor；PLAN-v35 多了 updateEarlyAccess；PLAN-v32 多了 appShortcutsHold、appShortcutsDelay；PLAN-v33 多了访达右键的七个 finderMenu…、finderCompressSkip、finderTrashAfterExtract）");
-        Assert.AreEqual(27, SettingsSyncMap.WindowsOnly.Count, "C 组（快捷键另算；PLAN-v27 多了 NoticePosition；PLAN-v29 多了主界面的五个；PLAN-v30 多了 ClipboardSnippetExcluded；PLAN-v31 多了 SmoothScrollExcludedApps；PLAN-v34 多了 CapsuleRecording、CapsuleReminder；PLAN-v32 多了 AppShortcutsHoldKey、feature.appShortcuts）");
+        Assert.AreEqual(28, SettingsSyncMap.WindowsOnly.Count, "C 组（快捷键另算；PLAN-v27 多了 NoticePosition；PLAN-v29 多了主界面的五个；PLAN-v30 多了 ClipboardSnippetExcluded；PLAN-v31 多了 SmoothScrollExcludedApps；PLAN-v34 多了 CapsuleRecording、CapsuleReminder；PLAN-v32 多了 AppShortcutsHoldKey、feature.appShortcuts；截完图自动钉图多了 ScreenshotAutoPin）");
         CollectionAssert.AllItemsAreUnique(ids);
         CollectionAssert.AllItemsAreUnique(SettingsSyncMap.Shared.Select(key => key.Field).ToList());
         foreach (var key in SettingsSyncMap.Shared)

@@ -354,6 +354,11 @@ internal sealed class Settings
     public string ShotPlacement { get; set; } = "card";
 
     /// <summary>
+    /// 截完图自动钉图：拷贝（Enter / 双击选区 / ✓）后把同一张钉在原来那一块上，不再出角落缩略图 / 晾衣绳。默认关。
+    /// </summary>
+    public bool ScreenshotAutoPin { get; set; }
+
+    /// <summary>
     /// 长截图自动滚动的速度（PLAN-v12 N3，mac scrollCaptureSpeed）：slow / normal（默认）/ fast = 每秒滚出 0.3 / 0.6 / 1.2 个选区高
     /// （Core ScrollPacer）。在长截图预览面板上换，记住上次；不在设置页里。
     /// </summary>

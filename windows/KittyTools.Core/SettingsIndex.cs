@@ -355,6 +355,7 @@ public static class SettingsIndex
         Row("screenshot.copyAs", null, "截图拷贝为", "拷贝,复制,文件,PNG,对拷线,远程", "ScreenshotCopyAs");
         Row("screenshot.corners", null, "截图圆角", "圆角,直角", "ScreenshotCornerRadius");
         Row("screenshot.placement", null, "截完图放哪", "缩略图,角落,晾衣绳", "ShotPlacement");
+        Row("screenshot.autoPin", null, "截完图自动钉图", "钉图,贴图,自动", "ScreenshotAutoPin");
         Row("screenshot.shutter", null, "截图时播放快门声", "快门,声音", "ScreenshotShutterSound");
         Row("screenshot.history", "history", "保留截图历史", "历史", "ShotHistory");
         Row("screenshot.historyDays", "history", "保留", "天数,保留多久", "ShotHistoryDays");

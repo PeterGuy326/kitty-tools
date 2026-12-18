@@ -786,5 +786,10 @@ public static partial class L10nTable
         ("打不开数据库", "Can’t open the database"),
         ("数据库没有打开", "The database isn’t open"),
         ("绑定参数失败（{0}）", "Couldn’t bind a parameter ({0})"),
+
+        // 截完图自动钉图
+        ("截完图自动钉图", "Pin the screenshot after capture"),
+        ("开着时，Enter、双击选区、点 ✓ 拷贝后截图直接钉在原来那一块，不再出角落缩略图或晾衣绳。",
+            "When on, copying with Enter, a double-click on the selection or the ✓ button pins the screenshot right where it was taken, without the corner thumbnail or the clothesline."),
     ];
 }

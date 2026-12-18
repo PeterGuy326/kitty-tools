@@ -611,9 +611,11 @@ internal sealed class ScreenshotSession
             copied = await ScreenshotOutput.CopyPngAsync(png, rect.Width, rect.Height, scale: OutputScale(screen));
         }
 
+        // 截完图自动钉图：拷贝之外把同一张钉在原来那一块上，不出角落缩略图 / 晾衣绳（同 PinSelectionAsync）。
+        var autoPin = copied && SettingsService.Current.ScreenshotAutoPin;
         if (copied && png is not null)
         {
-            RecordHistory(screen, selection, png);
+            RecordHistory(screen, selection, png, pinned: autoPin);
         }
 
         var origin = GlobalRect(screen, selection);
@@ -623,10 +625,18 @@ internal sealed class ScreenshotSession
             SaveLast(origin);
         }
         Finish();
-        // 飞入 + 角落缩略图（PLAN-v2 §3.8 / D5）。
         if (copied && png is not null)
         {
-            ShotFeedback.Delivered(png, origin);
+            if (autoPin)
+            {
+                ShotFeedback.PlayShutter();
+                PinHost.Show(png, origin);
+            }
+            else
+            {
+                // 飞入 + 角落缩略图（PLAN-v2 §3.8 / D5）。
+                ShotFeedback.Delivered(png, origin);
+            }
         }
     }
 

@@ -3515,6 +3515,13 @@ internal sealed partial class SettingsWindow : Window
         ShowHistoryOff(SettingsService.Current.ShotPlacement);
         _content.Children.Add(historyOff);
 
+        // 截完图自动钉图：拷贝后直接钉在原来那一块，不出角落缩略图 / 晾衣绳。
+        _content.Children.Add(Anchor("screenshot.autoPin", SettingsUi.Card(T("截完图自动钉图"), string.Empty, SettingsUi.Toggle(SettingsService.Current.ScreenshotAutoPin, value =>
+        {
+            SettingsService.Current.ScreenshotAutoPin = value;
+            SettingsService.Save();
+        }, T("截完图自动钉图")), info: T("开着时，Enter、双击选区、点 ✓ 拷贝后截图直接钉在原来那一块，不再出角落缩略图或晾衣绳。"))));
+
         static string PlacementNote(string placement) => placement switch
         {
             "none" => T("截完不出缩略图，照样进历史"),

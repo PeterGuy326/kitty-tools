@@ -305,6 +305,8 @@ public static class SettingsSyncMap
         List("LauncherHistoryBrowsers");
         Flag("ScreenshotCursor");
         Flag("CaptureHideDesktopIcons");
+        // 截完图自动钉图：mac 没有这个开关，只在 Windows 之间
+        Flag("ScreenshotAutoPin");
         Flag("UpdateInstallOnQuit");
         // 轻提示出在哪（PLAN-v27 I1）：mac 的刘海岛没有这个选项，只在 Windows 之间
         keys.Add(new(PrefPrefix + "NoticePosition", "NoticePosition", SettingType.Text, false, Same,
